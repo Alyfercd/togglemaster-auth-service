@@ -1,0 +1,60 @@
+.env.local
+# Go - Binários e executáveis
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/bin/
+/build/
+/dist/
+
+# Go - Workspace local
+go.work
+go.work.sum
+go.sum
+
+# Testes e cobertura
+coverage/
+coverage.out
+coverage.html
+*.cover
+*.prof
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Credenciais e certificados
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+
+# Logs
+*.log
+logs/
+
+# Docker
+docker-compose.override.yml
+
+# IDEs e editores
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos temporários
+tmp/
+temp/
+*.tmp
+*.bak
