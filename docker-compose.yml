@@ -9,7 +9,10 @@ services:
           - 8001:8001
         networks:
           - postgres_default
+          - togglemaster_network
 
 networks:
   postgres_default:
     external: true
+  togglemaster_network:
+    external: false
