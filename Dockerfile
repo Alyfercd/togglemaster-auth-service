@@ -6,13 +6,21 @@ COPY . .
 
 RUN go mod tidy
 
+RUN CGO_ENABLED=0 GOOS=linux go build \
+    -trimpath \
+    -ldflags="-s -w" \
+    -o /app/auth-service .
+
 FROM golang:1.21.13-alpine AS runner
+
+RUN apk add --no-cache ca-certificates \
+    && addgroup -S app \
+    && adduser -S -G app app
 
 WORKDIR /app
 
-COPY --from=builder /app /app
-COPY --from=builder /go/pkg/mod /go/pkg/mod
+COPY --from=builder --chown=app:app /app/auth-service .
 
 EXPOSE 8001
 
-CMD ["go", "run", "."]
+ENTRYPOINT ["./auth-service"]
